@@ -22,6 +22,7 @@ One sentence.
 ## API contract
 | Method | Path | Request | Response | Errors |
 |---|---|---|---|---|
+| POST | /api/notes/{id}/ask | `{question}` 1–500 chars | `{mode, provider, result:{answer, found}}` | 404 note missing, 422 bad question, 502 provider failure |
 
 ## Run / test commands
 - `cd backend && python -m pytest -q`

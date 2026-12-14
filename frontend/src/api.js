@@ -21,4 +21,10 @@ export const api = {
     return request("/notes/upload", { method: "POST", body: form });
   },
   summarize: (id) => request(`/notes/${id}/summarize`, { method: "POST" }),
+  ask: (id, question) =>
+    request(`/notes/${id}/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    }),
 };

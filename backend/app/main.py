@@ -1,13 +1,14 @@
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Annotated
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 load_dotenv()
 
@@ -35,6 +36,10 @@ app.add_middleware(
 class NoteIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     content: str = Field(min_length=1, max_length=MAX_UPLOAD_BYTES)
+
+
+class QuestionIn(BaseModel):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 
 
 @app.get("/api/health")
@@ -89,6 +94,17 @@ def summarize_note(note_id: int):
         raise HTTPException(404, "Note not found")
     try:
         return llm.summarize(note["content"])
+    except llm.LLMError as e:
+        raise HTTPException(502, str(e))
+
+
+@app.post("/api/notes/{note_id}/ask")
+def ask_note(note_id: int, body: QuestionIn):
+    note = db.get_note(note_id)
+    if not note:
+        raise HTTPException(404, "Note not found")
+    try:
+        return llm.answer_question(note["content"], body.question)
     except llm.LLMError as e:
         raise HTTPException(502, str(e))
 

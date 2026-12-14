@@ -62,6 +62,7 @@ FastAPI serves the built frontend, so one service is enough and there is no CORS
 | GET | `/api/notes/{id}` | 404 if missing |
 | DELETE | `/api/notes/{id}` | 204 / 404 |
 | POST | `/api/notes/{id}/summarize` | `{mode, provider, result:{summary, key_points}}`; 502 on provider failure |
+| POST | `/api/notes/{id}/ask` | JSON `{question}` (1–500 chars) → `{mode, provider, result:{answer, found}}`; `found=false` if the answer is not in the document; 404 / 422 / 502 |
 
 ## Known limitations
 - No authentication; all data is shared.

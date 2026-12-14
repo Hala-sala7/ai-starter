@@ -22,3 +22,6 @@ button.danger { color: #b3261e; font-size: 12px; }
 .summary ul { list-style: disc; padding-left: 20px; }
 .muted { color: #6b7078; }
 pre { white-space: pre-wrap; background: #fafbfc; padding: 12px; border-radius: 8px; max-height: 400px; overflow: auto; }
+.ask { display: flex; gap: 8px; margin: 12px 0; }
+.ask input { flex: 1; padding: 6px 8px; border: 1px solid #c9ccd1; border-radius: 6px; }
+.summary strong { display: block; color: #8a1c17; margin-top: 6px; }
